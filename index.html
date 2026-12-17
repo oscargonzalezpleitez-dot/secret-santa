@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Secret Santa Veterinaria Usam</title>
+  <meta name="claude:search" content="Página para organizar un intercambio de regalos secreto (Secret Santa) entre participantes. Se crea una lista con exclusiones y deseos, se sortea una vez y cada persona ve solo su amigo asignado. Diseño sencillo en verde, para móvil y escritorio. Otros nombres: amigo secreto, intercambio de regalos, sorteo de regalos.">
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f4f7f5; color: #1d2a24; margin: 0; padding: 16px; }
+    main { max-width: 640px; margin: 0 auto; }
+    h1 { color: #1b6b4a; font-size: 1.5rem; }
+    h2 { font-size: 1.15rem; }
+    label { display: block; margin: 10px 0; font-weight: 600; }
+    input, textarea { display: block; width: 100%; box-sizing: border-box; padding: 8px; margin-top: 4px; border: 1px solid #bcc8c2; border-radius: 6px; font: inherit; }
+    textarea { min-height: 56px; }
+    button { background: #1b6b4a; color: #fff; border: 0; border-radius: 6px; padding: 10px 14px; margin: 8px 4px 8px 0; cursor: pointer; font: inherit; }
+    button.sec { background: #5b7068; }
+    button.peq { padding: 4px 8px; background: #a33; }
+    button:disabled { opacity: .5; cursor: default; }
+    .card { background: #fff; border: 1px solid #d6e0db; border-radius: 8px; padding: 12px; margin: 10px 0; }
+    .fila { display: flex; gap: 8px; }
+    .fila input { flex: 1; }
+    .chk { display: block; font-weight: 400; margin: 4px 0; }
+    .chk input { display: inline; width: auto; margin-right: 6px; }
+    .nota { font-size: .85rem; color: #4a5d55; }
+    .ok { background: #e6f4ec; padding: 12px; border-radius: 8px; }
+    .err { background: #fbe9e9; padding: 12px; border-radius: 8px; color: #8a1f1f; }
+  </style>
+</head>
+<body>
+  <main id="app"></main>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

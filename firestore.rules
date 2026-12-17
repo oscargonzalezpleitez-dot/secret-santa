@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /grupos/{id} {
+      // Solo se puede leer un documento si se conoce su ID aleatorio. No hay listados.
+      allow get: if true;
+      allow list: if false;
+
+      // Crear: sin resultados, solo texto cifrado.
+      allow create: if request.resource.data.keys().hasOnly(['ct', 'iv', 'sorteado'])
+        && request.resource.data.sorteado == false
+        && request.resource.data.ct is string
+        && request.resource.data.iv is string
+        && request.resource.data.ct.size() < 200000;
+
+      // Sortear: solo una vez (sorteado pasa de false a true) y sin tocar el texto cifrado.
+      allow update: if resource.data.sorteado == false
+        && request.resource.data.sorteado == true
+        && request.resource.data.keys().hasOnly(['ct', 'iv', 'sorteado', 'asignaciones'])
+        && request.resource.data.ct == resource.data.ct
+        && request.resource.data.iv == resource.data.iv
+        && request.resource.data.asignaciones is list
+        && request.resource.data.asignaciones.size() < 500;
+
+      allow delete: if false;
+    }
+  }
+}
