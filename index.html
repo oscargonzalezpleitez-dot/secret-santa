@@ -4,30 +4,136 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Secret Santa Veterinaria Usam</title>
-  <meta name="claude:search" content="Página para organizar un intercambio de regalos secreto (Secret Santa) entre participantes. Se crea una lista con exclusiones y deseos, se sortea una vez y cada persona ve solo su amigo asignado. Diseño sencillo en verde, para móvil y escritorio. Otros nombres: amigo secreto, intercambio de regalos, sorteo de regalos.">
+  <meta name="claude:search" content="Página para organizar un intercambio de regalos secreto (Secret Santa) entre participantes. Se crea una lista con exclusiones y deseos, se sortea una vez y cada persona ve solo su amigo asignado. Diseño navideño en rojo, verde y dorado, para móvil y escritorio. Otros nombres: amigo secreto, intercambio de regalos, sorteo de regalos.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ctext y='13' font-size='14'%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E">
   <style>
-    body { font-family: system-ui, sans-serif; background: #f4f7f5; color: #1d2a24; margin: 0; padding: 16px; }
-    main { max-width: 640px; margin: 0 auto; }
-    h1 { color: #1b6b4a; font-size: 1.5rem; }
-    h2 { font-size: 1.15rem; }
-    label { display: block; margin: 10px 0; font-weight: 600; }
-    input, textarea { display: block; width: 100%; box-sizing: border-box; padding: 8px; margin-top: 4px; border: 1px solid #bcc8c2; border-radius: 6px; font: inherit; }
+    @import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&display=swap');
+
+    :root {
+      --verde-osc: #0b3d2e;
+      --verde: #1b6b4a;
+      --verde-claro: #e6f4ec;
+      --rojo: #c0392b;
+      --rojo-osc: #8a1f1f;
+      --oro: #d4af37;
+      --crema: #fdfaf3;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: system-ui, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #0f4631 0%, #06231a 55%, #040f0b 100%);
+      color: #1d2a24;
+      margin: 0;
+      padding: 16px;
+      min-height: 100vh;
+    }
+
+    .nieve, .nieve2 {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-repeat: repeat;
+    }
+    .nieve {
+      background-image:
+        radial-gradient(2px 2px at 10% 20%, #fff 50%, transparent 60%),
+        radial-gradient(2px 2px at 30% 70%, #fff 50%, transparent 60%),
+        radial-gradient(3px 3px at 50% 40%, #fff 50%, transparent 60%),
+        radial-gradient(2px 2px at 70% 10%, #fff 50%, transparent 60%),
+        radial-gradient(2px 2px at 90% 60%, #fff 50%, transparent 60%),
+        radial-gradient(3px 3px at 15% 90%, #fff 50%, transparent 60%),
+        radial-gradient(2px 2px at 85% 85%, #fff 50%, transparent 60%);
+      background-size: 320px 320px;
+      opacity: .55;
+      animation: caerA 9s linear infinite;
+    }
+    .nieve2 {
+      background-image:
+        radial-gradient(1.5px 1.5px at 25% 15%, #fff 50%, transparent 60%),
+        radial-gradient(1.5px 1.5px at 60% 55%, #fff 50%, transparent 60%),
+        radial-gradient(2px 2px at 80% 25%, #fff 50%, transparent 60%),
+        radial-gradient(1.5px 1.5px at 40% 85%, #fff 50%, transparent 60%),
+        radial-gradient(2px 2px at 5% 50%, #fff 50%, transparent 60%);
+      background-size: 420px 420px;
+      opacity: .3;
+      animation: caerB 16s linear infinite;
+    }
+    @keyframes caerA { from { background-position: 0 0; } to { background-position: 0 320px; } }
+    @keyframes caerB { from { background-position: 0 0; } to { background-position: 0 420px; } }
+
+    main {
+      max-width: 640px;
+      margin: 24px auto;
+      position: relative;
+      z-index: 1;
+      background: var(--crema);
+      border-radius: 14px;
+      padding: 28px 24px 24px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, .45);
+      border-top: 10px solid;
+      border-image: repeating-linear-gradient(45deg, var(--rojo) 0 14px, #fff 14px 28px) 10;
+    }
+
+    h1 {
+      font-family: 'Mountains of Christmas', cursive;
+      color: var(--rojo);
+      font-size: 2.6rem;
+      text-align: center;
+      margin: 6px 0 2px;
+      text-shadow: 1px 1px 0 var(--oro);
+    }
+    h1::before { content: "🎄 "; }
+    h1::after { content: " 🎁"; }
+    h2 {
+      font-family: 'Mountains of Christmas', cursive;
+      color: var(--verde);
+      font-size: 1.6rem;
+      margin: 10px 0 6px;
+    }
+    label { display: block; margin: 10px 0; font-weight: 600; color: var(--verde-osc); }
+    input, textarea {
+      display: block; width: 100%; box-sizing: border-box; padding: 8px; margin-top: 4px;
+      border: 1px solid #bcc8c2; border-radius: 8px; font: inherit; background: #fff;
+    }
+    input:focus, textarea:focus {
+      outline: none; border-color: var(--verde); box-shadow: 0 0 0 3px rgba(27, 107, 74, .18);
+    }
     textarea { min-height: 56px; }
-    button { background: #1b6b4a; color: #fff; border: 0; border-radius: 6px; padding: 10px 14px; margin: 8px 4px 8px 0; cursor: pointer; font: inherit; }
-    button.sec { background: #5b7068; }
-    button.peq { padding: 4px 8px; background: #a33; }
-    button:disabled { opacity: .5; cursor: default; }
-    .card { background: #fff; border: 1px solid #d6e0db; border-radius: 8px; padding: 12px; margin: 10px 0; }
+    button {
+      background: linear-gradient(135deg, var(--verde) 0%, var(--verde-osc) 100%);
+      color: #fff; border: 0; border-radius: 8px; padding: 10px 14px; margin: 8px 4px 8px 0;
+      cursor: pointer; font: inherit; font-weight: 600; box-shadow: 0 2px 0 var(--verde-osc);
+      transition: filter .15s, transform .15s;
+    }
+    button:hover:not(:disabled) { filter: brightness(1.1); transform: translateY(-1px); }
+    button.sec { background: linear-gradient(135deg, #5b7068, #3b4a44); box-shadow: 0 2px 0 #303c37; }
+    button.peq { padding: 4px 8px; background: linear-gradient(135deg, var(--rojo), var(--rojo-osc)); box-shadow: 0 2px 0 var(--rojo-osc); }
+    button:disabled { opacity: .5; cursor: default; transform: none; }
+    #crear::before, #sortear::before { content: "🎁 "; }
+    #agregar::before { content: "➕ "; }
+    .copiar::before, #copiarE::before { content: "📋 "; }
+    .card {
+      background: #fff; border: 1px solid #e3d7b8; border-radius: 10px; padding: 12px; margin: 12px 0;
+      position: relative; box-shadow: 0 2px 6px rgba(0, 0, 0, .06);
+    }
+    .card::before { content: "❄"; position: absolute; top: -10px; right: 12px; font-size: 1.1rem; color: var(--verde); }
     .fila { display: flex; gap: 8px; }
     .fila input { flex: 1; }
     .chk { display: block; font-weight: 400; margin: 4px 0; }
     .chk input { display: inline; width: auto; margin-right: 6px; }
     .nota { font-size: .85rem; color: #4a5d55; }
-    .ok { background: #e6f4ec; padding: 12px; border-radius: 8px; }
-    .err { background: #fbe9e9; padding: 12px; border-radius: 8px; color: #8a1f1f; }
+    .ok { background: var(--verde-claro); padding: 12px; border-radius: 8px; border-left: 4px solid var(--verde); }
+    .ok p:first-child::before { content: "🎉 "; }
+    .err { background: #fbe9e9; padding: 12px; border-radius: 8px; color: var(--rojo-osc); border-left: 4px solid var(--rojo-osc); }
+    .err::before { content: "⚠️ "; }
   </style>
 </head>
 <body>
+  <div class="nieve" aria-hidden="true"></div>
+  <div class="nieve2" aria-hidden="true"></div>
   <main id="app"></main>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
