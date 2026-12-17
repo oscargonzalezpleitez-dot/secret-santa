@@ -11,7 +11,8 @@ Página estática de intercambio de regalos (amigo secreto). Sin build ni depend
 ## Estado actual
 - `MODO_LOCAL = false`: usa Firestore (proyecto `secret-santa-446fb`), `FIREBASE_CONFIG` ya tiene los valores reales.
 - Firestore (Edición Standard, región `nam5`) y sus reglas (`firestore.rules`) ya están creados y publicados en la consola de Firebase.
-- Pendiente: repositorio en GitHub y activar GitHub Pages para publicar la página.
+- Repositorio público: https://github.com/oscargonzalezpleitez-dot/secret-santa
+- Publicado en GitHub Pages: https://oscargonzalezpleitez-dot.github.io/secret-santa/
 
 ## Reglas que no se deben romper
 - Firestore nunca guarda claves ni texto en claro (nombres, deseos, asignaciones van cifrados).
